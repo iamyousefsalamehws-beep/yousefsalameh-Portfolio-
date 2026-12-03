@@ -138,13 +138,15 @@
     stageEl.innerHTML = `
       <div class="stage-top"><span class="stage-num">${String(i + 1).padStart(2, "0")}</span>
         <h3 class="stage-name">${esc(st.name)}<span class="stage-en">${esc(st.en)}</span></h3></div>
-      <div class="stage-cols"><div><h4>${esc(L.challenge)}</h4><p>${esc(st.challenge)}</p></div>
-        <div><h4>${esc(L.solution)}</h4><p>${esc(st.solution)}</p></div></div>
-      <div><h4 class="stage-sub">${esc(L.flow)}</h4><div class="flow">${st.flow.map(f => `<span>${esc(f)}</span>`).join(ARROW)}</div></div>
-      <div><h4 class="stage-sub">${esc(L.tools)}</h4><div class="stage-tools"></div></div>
       <div class="effort">
         <div class="effort-row"><span>${esc(L.manual)}</span><div class="effort-bar"><i style="transform:scaleX(0)"></i></div><p class="effort-note">${esc(st.manual)}</p></div>
         <div class="effort-row effort-row--auto"><span>${esc(L.auto)}</span><div class="effort-bar"><i style="transform:scaleX(0)"></i></div><p class="effort-note">${esc(st.auto)}</p></div>
+      </div>
+      <div class="stage-cols"><div><h4>${esc(L.challenge)}</h4><p>${esc(st.challenge)}</p></div>
+        <div><h4>${esc(L.solution)}</h4><p>${esc(st.solution)}</p></div></div>
+      <div class="stage-meta">
+        <div><h4 class="stage-sub">${esc(L.flow)}</h4><div class="flow">${st.flow.map(f => `<span>${esc(f)}</span>`).join(ARROW)}</div></div>
+        <div><h4 class="stage-sub">${esc(L.tools)}</h4><div class="stage-tools"></div></div>
       </div>`;
     const tl = $(".stage-tools", stageEl);
     st.tools.forEach(s => { const d = h("span", { class: "tool-dot", title: (toolByLogo[s] || {}).name || s }); d.append(logo(s)); tl.append(d); });
